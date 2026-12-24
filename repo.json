@@ -1,16 +1,8 @@
 {
   "name": "cs-hachi",
   "description": "CloudStream Hachi Plugins - TurkAnimeProvider ve di\u011ferleri",
-  "manifestVersion": 2,
-  "plugins": [
-    {
-      "name": "TurkAnime",
-      "description": "TurkAnime.to - Turkish anime streaming site",
-      "packageName": "com.lagradost.TurkAnimeProvider",
-      "versionCode": 1,
-      "versionName": "1.0.0",
-      "apkUrl": "https://raw.githubusercontent.com/HachiTheStampede/cs-hachi/main/TurkAnimeProvider-debug.apk",
-      "iconUrl": "https://www.google.com/s2/favicons?domain=turkanime.to&sz=64"
-    }
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/HachiTheStampede/cs-hachi/builds/plugins.json"
   ]
 }
