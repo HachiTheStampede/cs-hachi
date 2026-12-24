@@ -6,13 +6,30 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-java@v3
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
+      - run: |
+          echo "rootProject.name = \"TurkAnimeProvider\"" > settings.gradle.kts
+          cat >> settings.gradle.kts << 'SETTINGS'
+
+          File(rootDir, ".").eachDir { dir ->
+              if (File(dir, "build.gradle.kts").exists()) {
+                  include(dir.name)
+              }
+          }
+
+          fun File.eachDir(block: (File) -> Unit) {
+              listFiles()?.filter { it.isDirectory }?.forEach { block(it) }
+          }
+          SETTINGS
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '7.6'
       - run: chmod +x gradlew && ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
           name: apk-output
           path: TurkAnimeProvider/build/outputs/apk/debug/
