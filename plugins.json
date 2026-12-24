@@ -1,13 +1,15 @@
-{
-  "plugins": [
-    {
-      "name": "TurkAnime",
-      "description": "TurkAnime.to - Turkish anime streaming site",
-      "packageName": "com.lagradost.TurkAnimeProvider",
-      "versionCode": 1,
-      "versionName": "1.0.0",
-      "apkUrl": "https://raw.githubusercontent.com/HachiTheStampede/cs-hachi/builds/TurkAnimeProvider-debug.apk",
-      "iconUrl": "https://www.google.com/s2/favicons?domain=turkanime.to&sz=64"
-    }
-  ]
-}
+[
+  {
+    "name": "TurkAnime",
+    "description": "TurkAnime.to - Turkish anime streaming site",
+    "internalName": "TurkAnimeProvider",
+    "version": 1,
+    "apiVersion": 1,
+    "packageName": "com.lagradost.TurkAnimeProvider",
+    "jarUrl": "https://raw.githubusercontent.com/HachiTheStampede/cs-hachi/builds/TurkAnimeProvider.jar",
+    "iconUrl": "https://www.google.com/s2/favicons?domain=turkanime.to&sz=64",
+    "tvTypes": ["Anime", "AnimeMovie"],
+    "status": 1,
+    "authors": ["Hachi"]
+  }
+]
