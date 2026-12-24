@@ -15,6 +15,7 @@ jobs:
           echo "rootProject.name = \"TurkAnimeProvider\"" > settings.gradle.kts
           cat >> settings.gradle.kts << 'SETTINGS'
 
+          // Include all subprojects that have a build.gradle.kts file
           File(rootDir, ".").eachDir { dir ->
               if (File(dir, "build.gradle.kts").exists()) {
                   include(dir.name)
@@ -28,7 +29,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '7.6'
-      - run: chmod +x gradlew && ./gradlew assembleDebug
+      - run: gradle wrapper --gradle-version 7.6
+      - run: ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: apk-output
