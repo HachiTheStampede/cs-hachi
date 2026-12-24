@@ -1,0 +1,8 @@
+{
+    "name": "cs-hachi",
+    "description": "CloudStream Hachi Plugins - TurkAnimeProvider ve di\u011ferleri",
+    "manifestVersion": 1,
+    "pluginLists": [
+        "https://raw.githubusercontent.com/HachiTheStampede/cs-hachi/builds/plugins.json"
+    ]
+}
