@@ -1,39 +1,59 @@
-name: Build TurkAnimeProvider Plugin
+name: Build
+
+concurrency:
+  group: "build"
+  cancel-in-progress: true
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
+    paths-ignore:
+      - '*.md'
+  workflow_dispatch:
 
 jobs:
   build:
-    name: Build Plugin JAR
     runs-on: ubuntu-latest
-    
     steps:
-      - uses: actions/checkout@v3
-      
-      - name: Set up JDK 17
+      - name: Checkout
+        uses: actions/checkout@v3
+        with:
+          path: "src"
+
+      - name: Checkout builds
+        uses: actions/checkout@v3
+        with:
+          ref: "builds"
+          path: "builds"
+
+      - name: Clean old builds
+        run: rm $GITHUB_WORKSPACE/builds/*.cs3 2>/dev/null || true
+
+      - name: Setup JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'temurin'
-          
-      - name: Make gradlew executable
-        run: chmod +x ./gradlew
-        
-      - name: Build Plugin JAR
-        run: ./gradlew :TurkAnimeProvider:build
-        
-      - name: Upload JAR artifact
-        uses: actions/upload-artifact@v3
-        with:
-          name: TurkAnimeProvider-jar
-          path: TurkAnimeProvider/build/libs/TurkAnimeProvider.jar
-          
-      - name: Create Release
-        uses: softprops/action-gh-release@v1
-        if: github.event_name == 'workflow_dispatch'
-        with:
-          tag_name: v1.0
-          files: TurkAnimeProvider/build/libs/TurkAnimeProvider.jar
+
+      - name: Build Plugins
+        run: |
+          cd $GITHUB_WORKSPACE/src
+          chmod +x ./gradlew
+          ./gradlew make makePluginsJson
+          mkdir -p $GITHUB_WORKSPACE/builds
+          for f in $(find . -name "*.cs3" -type f); do
+            cp "$f" $GITHUB_WORKSPACE/builds/
+          done
+          if [ -f build/plugins.json ]; then
+            cp build/plugins.json $GITHUB_WORKSPACE/builds/
+          fi
+
+      - name: Push builds
+        run: |
+          cd $GITHUB_WORKSPACE/builds
+          git config --local user.email "actions@github.com"
+          git config --local user.name "GitHub Actions"
+          git add .
+          git commit --amend -m "Build $GITHUB_SHA" || exit 0
+          git push --force

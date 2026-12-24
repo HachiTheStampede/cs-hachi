@@ -1,23 +1,16 @@
-plugins {
-    kotlin("jvm") version "1.8.0"
-}
+// Plugin build.gradle.kts for TurkAnimeProvider
 
-repositories {
-    mavenCentral()
-    maven { url = uri("https://jitpack.io") }
+// use an integer for version numbers
+version = 1
+
+android {
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {
-    implementation("com.github.recloudstream:cloudstream-api:v4.7.0-129-g6c53b8a")
+    implementation("androidx.legacy:legacy-support-v4:1.0.0")
+    implementation("com.google.android.material:material:1.4.0")
+    implementation("androidx.recyclerview:recyclerview:1.2.1")
 }
-
-kotlin {
-    jvmToolchain(17)
-}
-
-tasks.register("buildPlugin", Jar::class) {
-    archiveFileName.set("TurkAnimeProvider.jar")
-    from(sourceSets.main.get().output)
-}
-
-build.dependsOn(tasks.named("buildPlugin"))
