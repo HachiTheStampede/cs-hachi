@@ -1,21 +1,23 @@
-// use an integer for version numbers
-version = 1
-
-cloudstream {
-    language = "tr"
-    authors = listOf("YourName")
-    description = "TurkAnime.to - Turkish anime streaming site"
-    status = 1 // 0: Down, 1: Ok, 2: Slow, 3: Beta only
-    tvTypes = listOf(
-        "AnimeMovie",
-        "Anime",
-        "OVA"
-    )
-    iconUrl = "https://www.google.com/s2/favicons?domain=turkanime.to&sz=%size%"
+plugins {
+    kotlin("jvm") version "1.8.0"
 }
 
-android {
-    buildFeatures {
-        viewBinding = true
-    }
+repositories {
+    mavenCentral()
+    maven { url = uri("https://jitpack.io") }
 }
+
+dependencies {
+    implementation("com.github.recloudstream:cloudstream-api:v4.7.0-129-g6c53b8a")
+}
+
+kotlin {
+    jvmToolchain(17)
+}
+
+tasks.register("buildPlugin", Jar::class) {
+    archiveFileName.set("TurkAnimeProvider.jar")
+    from(sourceSets.main.get().output)
+}
+
+build.dependsOn(tasks.named("buildPlugin"))

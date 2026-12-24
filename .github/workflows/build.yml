@@ -1,4 +1,4 @@
-name: Build TurkAnimeProvider APK
+name: Build TurkAnimeProvider Plugin
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    name: Build APK
+    name: Build Plugin JAR
     runs-on: ubuntu-latest
     
     steps:
@@ -22,18 +22,18 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
         
-      - name: Build APK
-        run: ./gradlew :TurkAnimeProvider:assembleDebug
+      - name: Build Plugin JAR
+        run: ./gradlew :TurkAnimeProvider:build
         
-      - name: Upload APK artifact
+      - name: Upload JAR artifact
         uses: actions/upload-artifact@v3
         with:
-          name: TurkAnimeProvider-debug-apk
-          path: TurkAnimeProvider/build/outputs/apk/debug/TurkAnimeProvider-debug.apk
+          name: TurkAnimeProvider-jar
+          path: TurkAnimeProvider/build/libs/TurkAnimeProvider.jar
           
       - name: Create Release
         uses: softprops/action-gh-release@v1
         if: github.event_name == 'workflow_dispatch'
         with:
           tag_name: v1.0
-          files: TurkAnimeProvider/build/outputs/apk/debug/TurkAnimeProvider-debug.apk
+          files: TurkAnimeProvider/build/libs/TurkAnimeProvider.jar
