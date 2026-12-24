@@ -40,7 +40,7 @@ jobs:
         run: |
           cd $GITHUB_WORKSPACE/src
           chmod +x ./gradlew
-          ./gradlew make makePluginsJson
+          ./gradlew make makePluginsJson --no-build-cache --no-daemon
           mkdir -p $GITHUB_WORKSPACE/builds
           for f in $(find . -name "*.cs3" -type f); do
             cp "$f" $GITHUB_WORKSPACE/builds/
