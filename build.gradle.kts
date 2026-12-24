@@ -1,4 +1,5 @@
 // Root build.gradle.kts for CloudStream plugin
+
 buildscript {
     repositories {
         google()
@@ -8,7 +9,7 @@ buildscript {
     dependencies {
         classpath("com.android.tools.build:gradle:7.0.4")
         classpath("com.github.recloudstream:gradle:-SNAPSHOT")
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.22")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.22")
     }
 }
 
@@ -20,42 +21,15 @@ allprojects {
     }
 }
 
+// Apply CloudStream plugin to root project
+apply(plugin = "com.lagradost.cloudstream3.gradle")
+
+// Configure CloudStream extension at root level
+extensions.getByName<com.lagradost.cloudstream3.gradle.CloudstreamExtension>("cloudstream").setRepo("HachiTheStampede/cs-hachi")
+
 subprojects {
     apply(plugin = "com.android.library")
     apply(plugin = "kotlin-android")
-    apply(plugin = "com.lagradost.cloudstream3.gradle")
-
-    android {
-        defaultConfig {
-            minSdk = 21
-            compileSdkVersion(33)
-            targetSdk = 33
-        }
-
-        compileOptions {
-            sourceCompatibility = JavaVersion.VERSION_1_8
-            targetCompatibility = JavaVersion.VERSION_1_8
-        }
-
-        tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-            kotlinOptions {
-                jvmTarget = "1.8"
-                freeCompilerArgs = freeCompilerArgs +
-                        "-Xno-call-assertions" +
-                        "-Xno-param-assertions" +
-                        "-Xno-receiver-assertions"
-            }
-        }
-    }
-
-    dependencies {
-        val apk by configurations
-        val implementation by configurations
-        apk("com.lagradost:cloudstream3:pre-release")
-        implementation(kotlin("stdlib"))
-        implementation("com.github.Blatzar:NiceHttp:0.4.4")
-        implementation("org.jsoup:jsoup:1.16.2")
-    }
 }
 
 task<Delete>("clean") {
